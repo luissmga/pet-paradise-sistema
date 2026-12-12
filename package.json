@@ -1,0 +1,13 @@
+{
+  "name": "pet-paradise-sistema",
+  "version": "1.0.0",
+  "description": "Sistema de gestión para tienda de mascotas Pet Paradise: inventario, clientes y mascotas, y ventas.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/unit.test.js tests/integration.test.js",
+    "backup": "node scripts/backup.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
