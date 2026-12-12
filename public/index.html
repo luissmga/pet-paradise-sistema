@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Paradise — Sistema de gestión</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="login-view" class="login-wrap">
+  <form id="login-form" class="login-card">
+    <h1>🐾 Pet Paradise</h1>
+    <p class="muted">Sistema de gestión de la tienda de mascotas</p>
+    <label>Usuario <input name="usuario" required autocomplete="username"></label>
+    <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+    <button type="submit">Iniciar sesión</button>
+    <p id="login-error" class="error"></p>
+  </form>
+</section>
+
+<section id="app-view" class="app hidden">
+  <aside class="sidebar">
+    <h1>🐾 Pet Paradise</h1>
+    <nav>
+      <button data-view="panel" class="nav-btn active">Panel principal</button>
+      <button data-view="inventario" class="nav-btn">Inventario</button>
+      <button data-view="clientes" class="nav-btn">Clientes y mascotas</button>
+      <button data-view="ventas" class="nav-btn">Ventas</button>
+      <button data-view="monitoreo" class="nav-btn">Monitoreo</button>
+    </nav>
+    <div class="sidebar-foot">
+      <span id="usuario-actual"></span>
+      <button id="logout-btn">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div id="view-panel" class="view">
+      <h2>Panel principal</h2>
+      <div id="resumen" class="cards"></div>
+      <h3>Productos con stock bajo</h3>
+      <ul id="stock-bajo"></ul>
+    </div>
+
+    <div id="view-inventario" class="view hidden">
+      <h2>Módulo 1 · Inventario de productos</h2>
+      <form id="producto-form" class="inline-form">
+        <input name="nombre" placeholder="Nombre" required>
+        <input name="categoria" placeholder="Categoría" required>
+        <input name="precio" type="number" step="0.01" min="0" placeholder="Precio" required>
+        <input name="stock" type="number" min="0" placeholder="Stock" required>
+        <button type="submit">Agregar producto</button>
+      </form>
+      <table id="tabla-productos"></table>
+    </div>
+
+    <div id="view-clientes" class="view hidden">
+      <h2>Módulo 2 · Clientes y mascotas</h2>
+      <form id="cliente-form" class="inline-form">
+        <input name="nombre" placeholder="Nombre del cliente" required>
+        <input name="telefono" placeholder="Teléfono">
+        <input name="correo" type="email" placeholder="Correo">
+        <button type="submit">Agregar cliente</button>
+      </form>
+      <div id="lista-clientes"></div>
+    </div>
+
+    <div id="view-ventas" class="view hidden">
+      <h2>Módulo 3 · Ventas</h2>
+      <form id="venta-form" class="inline-form">
+        <select name="cliente_id" id="venta-cliente"></select>
+        <select name="producto_id" id="venta-producto"></select>
+        <input name="cantidad" type="number" min="1" value="1" required>
+        <button type="submit">Registrar venta</button>
+      </form>
+      <table id="tabla-ventas"></table>
+    </div>
+
+    <div id="view-monitoreo" class="view hidden">
+      <h2>Monitoreo, seguridad y control</h2>
+      <div id="monitoreo-datos" class="cards"></div>
+      <h3>Eventos recientes</h3>
+      <pre id="monitoreo-eventos" class="log"></pre>
+    </div>
+
+    <p id="mensaje" class="mensaje"></p>
+  </main>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
